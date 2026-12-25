@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArchTools</title><style>
+body{font-family:Arial,sans-serif;background:#f3f5f7;color:#18212b;margin:0}header{background:#18354b;color:white;padding:24px}main{max-width:900px;margin:24px auto;padding:0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card{background:white;padding:18px;border-radius:12px;border:1px solid #ddd}label{display:block;margin:12px 0 5px}input{width:95%;padding:10px;border:1px solid #aaa;border-radius:6px}button{margin-top:12px;padding:10px 14px;background:#176b87;color:white;border:0;border-radius:6px}output{display:block;margin-top:12px;padding:10px;background:#edf6f8;border-radius:6px}
+</style></head><body><header><h1>ArchTools</h1><p>A practical, free toolkit for architecture students.</p></header><main>
+<p>Quick calculators for preliminary architectural estimates. Verify all results against project specifications and supplier data.</p><div class="grid">
+<section class="card"><h2>Room Area</h2><label>Length (m)<input id="rl" type="number" min="0" step=".01"></label><label>Width (m)<input id="rw" type="number" min="0" step=".01"></label><button onclick="calcRoom()">Calculate</button><output id="ro">Room area appears here.</output></section>
+<section class="card"><h2>Floor Tiles</h2><label>Floor area (m²)<input id="fa" type="number" min="0" step=".01"></label><label>Tile length (cm)<input id="tl" type="number" min="0" step=".1"></label><label>Tile width (cm)<input id="tw" type="number" min="0" step=".1"></label><label>Extra allowance (%)<input id="wa" type="number" min="0" value="10"></label><button onclick="calcTiles()">Estimate</button><output id="to">Tile quantity appears here.</output></section>
+<section class="card"><h2>Paint Quantity</h2><label>Paintable wall area (m²)<input id="pa" type="number" min="0" step=".01"></label><label>Coverage (m²/L)<input id="pc" type="number" min="0" value="10"></label><label>Number of coats<input id="pn" type="number" min="1" value="2"></label><button onclick="calcPaint()">Estimate</button><output id="po">Paint estimate appears here.</output></section>
+<section class="card"><h2>Net Wall Area</h2><label>Wall length (m)<input id="wl" type="number" min="0" step=".01"></label><label>Wall height (m)<input id="wh" type="number" min="0" step=".01"></label><label>Openings area to subtract (m²)<input id="wo" type="number" min="0" value="0"></label><button onclick="calcWall()">Calculate</button><output id="wores">Net wall area appears here.</output></section>
+</div></main><script>
+const v=id=>Number(document.getElementById(id).value), show=(id,s)=>document.getElementById(id).textContent=s;
+function calcRoom(){let a=v('rl'),b=v('rw');show('ro',a>0&&b>0?'Room area: '+(a*b).toFixed(2)+' m²':'Enter positive dimensions.')}
+function calcTiles(){let a=v('fa'),l=v('tl'),w=v('tw'),p=v('wa');show('to',a>0&&l>0&&w>0&&p>=0?'Estimated quantity: '+Math.ceil(a/((l/100)*(w/100))*(1+p/100))+' tiles (includes allowance).':'Check the entered values.')}
+function calcPaint(){let a=v('pa'),c=v('pc'),n=v('pn');show('po',a>0&&c>0&&n>0?'Estimated paint: '+(a*n/c).toFixed(2)+' litres.':'Check the entered values.')}
+function calcWall(){let l=v('wl'),h=v('wh'),o=v('wo');show('wores',l>0&&h>0&&o>=0&&o<=l*h?'Net wall area: '+(l*h-o).toFixed(2)+' m²':'Check dimensions and openings area.')}
+</script></body></html>
